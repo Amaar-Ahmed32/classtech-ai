@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import AuthLayout from './components/AuthLayout.jsx'
+import Landing from './components/Landing.jsx'
 import StudentShell from './components/StudentShell.jsx'
 import TeacherShell from './components/TeacherShell.jsx'
 import { loadState, saveState, uid } from './lib/store.js'
@@ -13,6 +14,7 @@ const T = {
 export default function App() {
   const [state, setStateRaw] = useState(() => loadState())
   const [authError, setAuthError] = useState('')
+  const [view, setView] = useState('landing') // 'landing' | 'auth' — homepage first, login behind a button
   const user = state.users.find((u) => u.id === state.sessionUserId) || null
   const lang = user?.lang || 'en'
   const t = T[lang] || T.en
@@ -40,15 +42,27 @@ export default function App() {
       update((s) => ({ ...s, users: [...s.users, nu], sessionUserId: nu.id }))
     }
   }
-  const onLogout = () => update((s) => ({ ...s, sessionUserId: null }))
+  const onLogout = () => { update((s) => ({ ...s, sessionUserId: null })); setView('landing') }
+  const onDemoLogin = (role) => {
+    const email = role === 'teacher' ? 'teacher@demo.pk' : 'student@demo.pk'
+    const found = state.users.find((u) => u.email.toLowerCase() === email && u.password === 'demo123')
+    if (found) { setAuthError(''); update((s) => ({ ...s, sessionUserId: found.id })) }
+    else { setAuthError('Demo account not found.'); setView('auth') }
+  }
 
   if (!user) {
-    return (
-      <div>
-        <div className="text-center text-xs text-[var(--muted)] pt-3 no-print">ClassTech AI · Web app — works on phone and laptop · {GEMINI_ENABLED ? 'Gemini mode' : 'Demo mode — no API key needed'}</div>
-        <AuthLayout t={t} onAuth={onAuth} error={authError} />
-      </div>
-    )
+    if (view === 'auth') {
+      return (
+        <div>
+          <div className="text-center pt-3 no-print">
+            <button onClick={() => setView('landing')} className="text-sm font-bold text-[var(--teal-dark)]">← Back to homepage</button>
+          </div>
+          <div className="text-center text-xs text-[var(--muted)] pt-2 no-print">ClassTech AI · Web app — works on phone and laptop · {GEMINI_ENABLED ? 'Gemini mode' : 'Demo mode — no API key needed'}</div>
+          <AuthLayout t={t} onAuth={onAuth} error={authError} />
+        </div>
+      )
+    }
+    return <Landing onLogin={() => setView('auth')} onRegister={() => setView('auth')} onDemoLogin={onDemoLogin} />
   }
   if (user.role === 'teacher') {
     return <TeacherShell user={user} state={state} update={update} onLogout={onLogout} lang={lang} setLang={setLang} t={t} />
