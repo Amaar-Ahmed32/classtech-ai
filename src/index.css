@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --teal: #0f766e;
+  --teal-dark: #0b5e57;
+  --teal-tint: #e0f2ef;
+  --amber: #b45309;
+  --amber-tint: #fef3c7;
+  --ink: #13201c;
+  --muted: #5b6b66;
+  --line: #dce5e1;
+}
+html { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+body { color: var(--ink); background: #f6f8f7; }
+.urdu { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.1; font-size: 17px; }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.btn-primary { background: var(--teal); color: #fff; min-height: 48px; border-radius: 12px; font-weight: 700; }
+.btn-primary:hover { background: var(--teal-dark); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.chip-on { background: var(--teal); color: #fff; border-color: var(--teal); }
+.hint-box { background: var(--amber-tint); border: 1px solid #fcd34d; }
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .print-page { box-shadow: none !important; border: none !important; }
+}
