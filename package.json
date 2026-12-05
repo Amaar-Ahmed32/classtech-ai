@@ -1,0 +1,23 @@
+{
+  "name": "classtech-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ClassTech AI \u2014 one login, role-based Teacher and Student AI assistants for Pakistani schools (FYP, Amaar Ahmed)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.2.67",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "tailwindcss": "^4.0.0",
+    "vite": "^5.4.11"
+  }
+}
