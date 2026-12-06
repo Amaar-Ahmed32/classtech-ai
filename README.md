@@ -57,6 +57,40 @@ Import the repo, set project name `classtech-ai`, framework Vite, root directory
 `classtech-ai` (if the repo holds more than this app). No build command override
 needed (`npm run build`). Optionally set `VITE_GEMINI_API_KEY`.
 
+## Server
+
+A real backend lives in [`server/`](./server/) — Express + Mongoose
+(MongoDB) + JWT auth. It provides login/register, classes, lesson plans,
+quizzes with server-side scoring, results, study sets, a chapter-grounded
+tutor endpoint, and `/api/sync`, which persists the app's state to MongoDB.
+
+Without `VITE_API_URL` the app stays in localStorage demo mode (data saved
+on this device only). To switch on server mode:
+
+```bash
+# 1. Run the server locally (needs MONGODB_URI + JWT_SECRET in server/.env)
+cd server && npm install && npm run dev   # http://localhost:5000
+
+# 2. Point the frontend at it (in .env at the project root)
+VITE_API_URL=http://localhost:5000
+npm run dev
+```
+
+**Env vars**
+
+| Var | Where | Purpose |
+| --- | --- | --- |
+| `MONGODB_URI` | server `.env` / Render | MongoDB Atlas connection string (free M0 cluster) |
+| `JWT_SECRET` | server `.env` / Render | Long random string for signing login tokens |
+| `PORT` | server | API port, default `5000` (Render sets it automatically) |
+| `CORS_ORIGIN` | server `.env` / Render | Frontend origin, e.g. `https://classtech-ai.vercel.app` |
+| `VITE_API_URL` | frontend `.env` / Vercel | Server base URL — leave unset for demo mode |
+
+**Deploy:** see [`server/README.md`](./server/README.md) for the Render
+steps (Web Service, Node, build `npm install`, start `npm start`, env vars
+`MONGODB_URI` + `JWT_SECRET` + `CORS_ORIGIN=https://classtech-ai.vercel.app`),
+then set `VITE_API_URL` in Vercel to the Render URL and redeploy.
+
 ## Notes for the FYP
 
 - 8-day scope; static frontend, no backend/database in this demo build.
